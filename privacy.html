@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kebijakan Privasi — NAS Vault Backup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <a class="brand" href="index.html" style="color: inherit; text-decoration: none;">NAS Vault Backup</a>
+            <nav><a href="index.html">Beranda</a></nav>
+        </div>
+    </header>
+
+    <main class="wrap doc">
+        <h1>Kebijakan Privasi</h1>
+        <p class="meta">Berlaku sejak 25 Desember 2026 &middot; Pengelola: SMK PPN Banjarbaru</p>
+
+        <p>
+            Kebijakan ini menjelaskan data apa yang diakses oleh <strong>NAS Vault Backup</strong> ("aplikasi")
+            saat terhubung ke Google Drive, dan bagaimana data tersebut digunakan. Aplikasi ini adalah
+            aplikasi internal yang dipasang dan dijalankan di server milik SMK PPN Banjarbaru; aplikasi ini
+            tidak ditawarkan kepada publik.
+        </p>
+
+        <h2>1. Data Google yang diakses</h2>
+        <ul>
+            <li>Aplikasi hanya meminta izin <code>https://www.googleapis.com/auth/drive.file</code>, yaitu akses ke <strong>berkas yang dibuat oleh aplikasi itu sendiri</strong>.</li>
+            <li>Aplikasi <strong>tidak dapat</strong> membaca, mengubah, atau menghapus berkas lain di Google Drive Anda.</li>
+            <li>Aplikasi tidak meminta akses ke Gmail, kontak, kalender, foto, atau data profil selain yang diperlukan Google untuk proses login.</li>
+        </ul>
+
+        <h2>2. Bagaimana data digunakan</h2>
+        <ul>
+            <li>Aplikasi mengunggah arsip backup (<code>.7z</code>) beserta berkas checksum (<code>.sha256</code>) ke folder <em>NAS Vault Offsite</em> di Google Drive milik akun yang terhubung.</li>
+            <li>Aplikasi membaca daftar dan checksum berkas yang ia unggah untuk memastikan unggahan utuh, serta menghapus arsip lama sesuai jadwal retensi.</li>
+            <li>Setiap arsip dienkripsi AES-256 di server sebelum dikirim. Google maupun pihak lain tidak dapat membuka isinya tanpa password yang hanya disimpan oleh SMK PPN Banjarbaru.</li>
+        </ul>
+
+        <h2>3. Penyimpanan token akses</h2>
+        <p>
+            Token akses dan token penyegaran dari Google disimpan di berkas konfigurasi pada server
+            SMK PPN Banjarbaru dan hanya digunakan untuk proses unggah dan pemeliharaan arsip di atas.
+            Token tidak dikirim ke server lain.
+        </p>
+
+        <h2>4. Berbagi data</h2>
+        <p>
+            Data dari Google API <strong>tidak dijual, tidak dibagikan</strong> kepada pihak ketiga, dan tidak
+            digunakan untuk iklan, analitik, maupun pelatihan model kecerdasan buatan.
+        </p>
+        <p>
+            Penggunaan dan pemindahan informasi yang diterima dari Google API oleh NAS Vault Backup mematuhi
+            <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Kebijakan Data Pengguna Layanan Google API</a>,
+            termasuk persyaratan <em>Limited Use</em>.
+        </p>
+
+        <h2>5. Mencabut akses &amp; menghapus data</h2>
+        <ul>
+            <li>Akses aplikasi dapat dicabut kapan saja melalui <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.</li>
+            <li>Arsip yang sudah diunggah tetap berada di Google Drive Anda dan dapat dihapus langsung dari Drive.</li>
+            <li>Untuk menghapus token di server, administrator cukup menghapus remote rclone yang bersangkutan.</li>
+        </ul>
+
+        <h2>6. Perubahan kebijakan</h2>
+        <p>Bila kebijakan ini berubah, tanggal berlaku di bagian atas halaman akan diperbarui.</p>
+
+        <h2>7. Kontak</h2>
+        <p>Pertanyaan tentang kebijakan ini dapat dikirim ke <a href="mailto:spma.banjarbaru@gmail.com">spma.banjarbaru@gmail.com</a>.</p>
+
+        <section class="en">
+            <h2>English summary</h2>
+            <p>
+                NAS Vault Backup is an internal, self-hosted tool operated by SMK PPN Banjarbaru. It requests only the
+                <code>drive.file</code> scope and accesses only files it creates: AES-256 encrypted <code>.7z</code> backup
+                archives and their checksum files, stored in the connected account's own Google Drive. Google user data is
+                not sold, shared with third parties, or used for advertising, analytics or AI model training. NAS Vault Backup's
+                use and transfer of information received from Google APIs adheres to the
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+                including the Limited Use requirements. Access can be revoked at
+                <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>.
+                Contact: <a href="mailto:spma.banjarbaru@gmail.com">spma.banjarbaru@gmail.com</a>.
+            </p>
+        </section>
+    </main>
+
+    <footer class="wrap foot">
+        <p>&copy; 2026 SMK PPN Banjarbaru &middot; <a href="index.html">Beranda</a></p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NAS Vault Backup</title>
+    <meta name="description" content="NAS Vault Backup: aplikasi internal untuk menyalin arsip backup terenkripsi ke Google Drive milik sendiri.">
+    <!-- Bila Google Search Console meminta verifikasi kepemilikan, tempel tag meta verifikasinya di sini. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <span class="brand">NAS Vault Backup</span>
+            <nav><a href="privacy.html">Kebijakan Privasi</a></nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <p class="eyebrow">Aplikasi internal &middot; SMK PPN Banjarbaru</p>
+            <h1>Salinan backup terenkripsi ke Google Drive milik sendiri</h1>
+            <p class="lead">
+                NAS Vault Backup adalah aplikasi internal yang dipasang di server milik SMK PPN Banjarbaru.
+                Aplikasi ini mencadangkan database dan repositori kode ke NAS, lalu menyimpan satu salinan
+                darurat di Google Drive milik instansi agar data tetap selamat bila NAS rusak.
+            </p>
+        </section>
+
+        <section class="grid">
+            <article>
+                <h2>Terenkripsi sebelum dikirim</h2>
+                <p>Setiap salinan dibungkus menjadi arsip <code>.7z</code> AES-256 dengan nama berkas tersembunyi. Password hanya disimpan di server instansi.</p>
+            </article>
+            <article>
+                <h2>Akses Drive terbatas</h2>
+                <p>Aplikasi hanya meminta izin <code>drive.file</code>: ia hanya dapat melihat dan mengelola berkas yang ia buat sendiri, bukan berkas lain di Drive Anda.</p>
+            </article>
+            <article>
+                <h2>Tidak untuk umum</h2>
+                <p>Aplikasi ini tidak dijual dan tidak melayani pengguna luar. Hanya administrator SMK PPN Banjarbaru yang menghubungkan akun Google-nya.</p>
+            </article>
+        </section>
+
+        <section class="note">
+            <h2>Cara kerja singkat</h2>
+            <ol>
+                <li>Server membuat backup harian dan memverifikasinya.</li>
+                <li>Backup terbaru dibungkus menjadi arsip terenkripsi.</li>
+                <li>Arsip diunggah ke folder <em>NAS Vault Offsite</em> di Google Drive, lalu checksum-nya dicocokkan.</li>
+                <li>Arsip lama dihapus otomatis sesuai jadwal retensi.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="wrap foot">
+        <p>&copy; 2026 SMK PPN Banjarbaru &middot; Kontak: <a href="mailto:spma.banjarbaru@gmail.com">spma.banjarbaru@gmail.com</a> &middot; <a href="privacy.html">Kebijakan Privasi</a></p>
+    </footer>
+</body>
+</html>
